@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Create a Website on GitHub Pages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #24292e;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .card h3 {
+            color: #3498db;
+            margin: 20px 0 10px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex-grow: 1;
+        }
+        
+        code {
+            background: #2c3e50;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+        
+        pre {
+            background: #2c3e50;
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+            tab-size: 4;
+        }
+        
+        .screenshot {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .note {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+        
+        .tip {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            margin: 15px 0;
+        }
+        
+        .warning {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f44336;
+            margin: 15px 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+        }
+        
+        .faq-question {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .faq-answer {
+            margin-left: 20px;
+        }
+        
+        .resources-list {
+            list-style-type: none;
+        }
+        
+        .resources-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .resources-list li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            font-size: 1.2rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>How to Create a Website on GitHub Pages</h1>
+        <p class="subtitle">A complete step-by-step guide to hosting your website for free using GitHub Pages</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>What is GitHub Pages?</h2>
+            <p>GitHub Pages is a free static site hosting service provided by GitHub. It takes HTML, CSS, and JavaScript files directly from a repository on GitHub, optionally runs the files through a build process, and publishes a website.</p>
+            
+            <div class="tip">
+                <p><strong>Tip:</strong> GitHub Pages supports custom domains and SSL certificates at no additional cost, making it perfect for portfolios, documentation, project pages, and personal websites.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Step-by-Step Guide</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Create a GitHub Account</h3>
+                    <p>If you don't already have one, go to <a href="https://github.com/join" target="_blank">github.com/join</a> and create a free account.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Create a New Repository</h3>
+                    <p>Click the "+" icon in the top right corner of GitHub and select "New repository".</p>
+                    <p>Name your repository <code>username.github.io</code> (replace "username" with your GitHub username). This naming convention is important for personal sites.</p>
+                    <div class="note">
+                        <p><strong>Note:</strong> For project sites, you can use any repository name and then enable GitHub Pages in the settings.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Set Repository to Public</h3>
+                    <p>Make sure the repository is set to "Public" (private repositories can also use GitHub Pages but require a GitHub Pro account).</p>
+                    <p>Initialize with a README if you're new to Git.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Clone the Repository</h3>
+                    <p>Clone the repository to your local machine using the following command in your terminal or Git Bash:</p>
+                    <pre>git clone https://github.com/username/username.github.io</pre>
+                    <p>Replace "username" with your GitHub username.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Create Your Website Files</h3>
+                    <p>Navigate to your cloned repository folder and create an <code>index.html</code> file (this will be your homepage).</p>
+                    <p>Add your HTML, CSS, and JavaScript files. Here's a basic example:</p>
+                    <pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My GitHub Pages Site&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #3498db; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+    &lt;p&gt;This is hosted on GitHub Pages!&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>Commit and Push Your Files</h3>
+                    <p>Add your files to Git, commit them, and push to GitHub:</p>
+                    <pre>git add .
+git commit -m "Initial commit"
+git push -u origin main</pre>
+                    <div class="note">
+                        <p><strong>Note:</strong> Some repositories might use "master" instead of "main" as the default branch.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h3>Enable GitHub Pages</h3>
+                    <p>Go to your repository on GitHub, click on "Settings", then scroll down to the "GitHub Pages" section.</p>
+                    <p>Select the branch you want to use (usually "main" or "master") and click "Save".</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">8</div>
+                <div class="step-content">
+                    <h3>Wait for Deployment</h3>
+                    <p>It might take a few minutes for your site to be published. Refresh the page until you see a green confirmation message with your site's URL.</p>
+                    <p>Your website is now live at <code>https://username.github.io</code>!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Customizing Your GitHub Pages Site</h2>
+            
+            <h3>Using Jekyll Themes</h3>
+            <p>GitHub Pages has built-in support for Jekyll, a static site generator. You can quickly apply a theme:</p>
+            <ol>
+                <li>Go to your repository Settings</li>
+                <li>Scroll down to the "GitHub Pages" section</li>
+                <li>Click "Choose a theme"</li>
+                <li>Select a theme and it will be applied to your site</li>
+            </ol>
+            
+            <h3>Custom Domain</h3>
+            <p>To use a custom domain with your GitHub Pages site:</p>
+            <ol>
+                <li>Buy a domain from a registrar (like Namecheap, GoDaddy, etc.)</li>
+                <li>In your repository Settings, under "GitHub Pages", enter your domain in the "Custom domain" field</li>
+                <li>Configure DNS records with your registrar:
+                    <ul>
+                        <li>For an apex domain (example.com): Create A records pointing to GitHub's IP addresses: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153</li>
+                        <li>For a subdomain (www.example.com): Create a CNAME record pointing to your GitHub Pages URL (username.github.io)</li>
+                    </ul>
+                </li>
+                <li>Enable HTTPS in your GitHub Pages settings for secure connections</li>
+            </ol>
+            
+            <div class="tip">
+                <p><strong>Pro Tip:</strong> Add a CNAME file to your repository with your custom domain name to ensure GitHub recognizes it.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">How long does it take for my site to go live?</div>
+                <div class="faq-answer">Typically, it takes 1-10 minutes after you push your changes. Sometimes it can take up to 10-15 minutes for the changes to propagate.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Can I use JavaScript with GitHub Pages?</div>
+                <div class="faq-answer">Yes! GitHub Pages supports client-side JavaScript. However, it doesn't support server-side technologies like PHP or Node.js.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Is there a limit to how much I can host?</div>
+                <div class="faq-answer">GitHub Pages sites have a recommended soft limit of 1GB. The bandwidth limit is 100GB per month, and there's a limit of 10 builds per hour.</div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">Can I use a static site generator?</div>
+                <div class="faq-answer">Yes! GitHub Pages has built-in support for Jekyll, but you can use other static site generators like Hugo, Gatsby, or Next.js with GitHub Actions.</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Additional Resources</h2>
+            
+            <ul class="resources-list">
+                <li><a href="https://pages.github.com/" target="_blank">Official GitHub Pages Documentation</a></li>
+                <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages" target="_blank">GitHub Pages Getting Started Guide</a></li>
+                <li><a href="https://jekyllrb.com/" target="_blank">Jekyll Static Site Generator</a></li>
+                <li><a href="https://www.namecheap.com/support/knowledgebase/article.aspx/9645/2208/how-do-i-link-my-domain-to-github-pages/" target="_blank">Namecheap GitHub Pages Setup Guide</a></li>
+                <li><a href="https://www.freecodecamp.org/news/how-to-set-up-a-free-website-with-github-pages/" target="_blank">FreeCodeCamp Tutorial on GitHub Pages</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>This guide is created as a practical resource for creating websites with GitHub Pages</p>
+        <p>You can use this HTML file directly as your website content</p>
+    </footer>
+</body>
+</html>
